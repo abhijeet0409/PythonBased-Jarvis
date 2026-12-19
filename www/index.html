@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jarvis | Local assistant</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+<body>
+<main>
+<header><div class="brand"><span class="mark">✦</span><div>JARVIS<small>P E R S O N A L &nbsp; C O N S O L E</small></div></div><span class="status">● &nbsp; LOCAL MODE</span></header>
+<section class="intro"><div class="eyebrow">YOUR DESKTOP ASSISTANT</div><h1>How can I help?</h1><p>Check the time, keep a quick note, or jump to a favorite site. Everything starts with a typed command.</p></section>
+<div class="grid">
+<section class="panel"><div class="label">COMMAND CONSOLE</div>
+<div id="log" role="log" aria-label="Command history"><p><b>Jarvis</b><br>Ready when you are. Try <code>help</code> to see what I can do.</p></div>
+<form><label class="sr" for="command">Type a command</label><input id="command" maxlength="240" placeholder="Type a command…" autocomplete="off"><button type="submit">Run ↗</button></form>
+</section>
+<aside class="panel"><div class="label">QUICK COMMANDS</div>
+<button type="button" data-command="time"><span>◷</span> Current time</button>
+<button type="button" data-command="date"><span>□</span> Today's date</button>
+<button type="button" data-command="notes"><span>≡</span> Show saved notes</button>
+<button type="button" data-command="open github"><span>↗</span> Open GitHub</button>
+<p class="hint">Add a note by typing <code>note</code> followed by your text.</p>
+</aside>
+</div><footer>LOCAL BY DESIGN <span>NO ACCOUNT · NO API KEY</span></footer>
+</main>
+</body></html>
