@@ -1,29 +1,22 @@
-import os
-import eel
+"""Serve the local Jarvis replacement without exposing the repository."""
+import argparse
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
 
-from engine.features import *
-from engine.command import *
-from engine.auth import recoganize
-def start():
-    
-    eel.init("www")
+WEB_ROOT = Path(__file__).resolve().parent / "www"
 
-    playAssistantSound()
-    @eel.expose
-    def init():
-        subprocess.call([r'device.bat'])
-        eel.hideLoader()
-        speak("Ready for Face Authentication")
-        flag = recoganize.AuthenticateFace()
-        if flag == 1:
-            eel.hideFaceAuth()
-            speak("Face Authentication Successful")
-            eel.hideFaceAuthSuccess()
-            speak("Hello, Welcome Sir, How can i Help You")
-            eel.hideStart()
-            playAssistantSound()
-        else:
-            speak("Face Authentication Fail")
-    os.system('start chrome.exe --app="http://localhost:8000/index.html"')
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--port", type=int, default=8000)
+    args = parser.parse_args()
+    with ThreadingHTTPServer(("127.0.0.1", args.port),
+                             partial(SimpleHTTPRequestHandler, directory=WEB_ROOT)) as server:
+        print(f"Jarvis is ready: http://127.0.0.1:{server.server_port}/", flush=True)
+        try:
+            server.serve_forever()
+        except KeyboardInterrupt:
+            pass
 
-    eel.start('index.html', mode=None, host='localhost', block=True)
+if __name__ == "__main__":
+    main()
